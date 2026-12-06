@@ -32,6 +32,12 @@
       live: `${root}active-booking-screen/`,
     },
     {
+      id: "linux-screen",
+      label: "Linux",
+      maturity: "public",
+      live: `${root}linux-screen/`,
+    },
+    {
       id: "manufacturing-demonstration",
       label: "Manufacturing",
       maturity: "public",
@@ -105,10 +111,10 @@
     );
 
   const conceptHref = (c) => {
-    if (mode === "inspect") return c.inspect;
+    if (mode === "inspect" && c.inspect) return c.inspect;
     if (mode === "live" && c.live) return c.live;
     if (mode === "eval" && c.eval) return c.eval;
-    if (mode === "still") return c.still;
+    if (mode === "still" && c.still) return c.still;
     return c.look || c.live;
   };
   const modeHref = (m) => {
