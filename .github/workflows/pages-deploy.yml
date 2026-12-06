@@ -11,17 +11,28 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
 jobs:
   deploy:
-    # Prefer aesl when online; fall back to any self-hosted Linux X64
-    # (gitrunner) so Pages tip is not blocked when esl-proxmox-runner is offline.
+    # Labels select a worker; verify the admitted runner before checkout/workload.
     runs-on: [self-hosted, Linux, X64]
     timeout-minutes: 25
     steps:
+      - name: Verify the admitted Pages executor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_NAME" = esl-proxmox-runner
+          identity=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name == "deploy" and .status == "in_progress") | [.runner_id, .runner_name] | @tsv')
+          test "$identity" = $'64\tesl-proxmox-runner'
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Prepare static publish tree
         run: |
@@ -73,6 +84,9 @@ jobs:
               "https://active-esl.github.io/godot-demos/${asset}" >/dev/null
           done
           python3 -c 'import json; print("handheld-eth build id:", json.load(open("_site/handheld-eth/build.json"))["id"])'
+
+      - name: Stage checksum-pinned Linux runtime
+        run: node deploy/stage-linux-runtime.mjs _site linux-screen/runtime.json
 
       - uses: actions/configure-pages@v6
 

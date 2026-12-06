@@ -32,6 +32,12 @@
       live: `${root}active-booking-screen/`,
     },
     {
+      id: "linux-screen",
+      label: "Linux",
+      maturity: "public",
+      live: `${root}linux-screen/`,
+    },
+    {
       id: "manufacturing-demonstration",
       label: "Manufacturing",
       maturity: "public",

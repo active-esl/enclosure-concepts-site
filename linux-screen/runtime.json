@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "build": "briar-desktop-20261206",
+  "runtime": {
+    "url": "https://github.com/active-esl/enclosure-concepts-site/releases/download/linux-screen-20261206-01/linux-screen-runtime.tar.gz",
+    "sha256": "9b0fc225e120d8c4be1dc63b05971017b10006a0b41c9b0b0dd5ca3195f8edd4",
+    "bytes": 33656749
+  },
+  "sources": {
+    "url": "https://github.com/active-esl/enclosure-concepts-site/releases/download/linux-screen-20261206-01/linux-screen-sources.tar.gz",
+    "sha256": "f9ecb66c28cc46a27cbb0871ab2ad65e26c7d08313ac3e3f99788080ab97bc77",
+    "bytes": 571382604
+  },
+  "image": {
+    "sha256": "b57506c53f7e22919b8dbc0cc21bd532dd2f8e6e06ffc614485b6ea8b033a221",
+    "bytes": 244212736
+  },
+  "sdk": "0.3.0-261202-b033dc7",
+  "networking": false
+}
