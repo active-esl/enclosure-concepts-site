@@ -15,7 +15,7 @@ permissions:
 jobs:
   concepts:
     name: Concept checks
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: [self-hosted, Linux, X64, aesl-concepts-runner-64]
     timeout-minutes: 10
     steps:
       - name: Verify the admitted executor before checkout

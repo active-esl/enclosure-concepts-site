@@ -18,7 +18,7 @@ permissions:
 jobs:
   deploy:
     # Labels select a worker; verify the admitted runner before checkout/workload.
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: [self-hosted, Linux, X64, aesl-concepts-runner-64]
     timeout-minutes: 25
     steps:
       - name: Verify the admitted Pages executor
