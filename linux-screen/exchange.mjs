@@ -54,7 +54,7 @@ export function createExchange(MemoryFs, FsError) {
       if (attr.size !== undefined) reserve(sizes,mem.getattr(path).ino,Number(attr.size),fail);
       return mem.setattr(path,attr);
     },
-    unlink(path) { flat(path); return mem.unlink(path); },
+    remove(path,dir=false) { flat(path); return mem.remove(path,dir); },
     rename(from,to) { flat(from); flat(to); return mem.rename(from,to); },
     statfs: () => mem.statfs(),
   };
