@@ -25,6 +25,11 @@ test('full-screen exits explicitly and releases guest input',async()=>{
   assert.match(js,/fullscreenchange',release/);
   assert.match(js,/pointercancel/);
 });
+test('PR-controlled workflows do not execute on the persistent deployment worker',async()=>{
+  const workflow=await source('../.github/workflows/concept-tests.yml');
+  assert.match(workflow,/\n  push:/);
+  assert.doesNotMatch(workflow,/\n  pull_request(?:_target)?:/);
+});
 test('public notices contain no private workstation or infrastructure paths',async()=>{
   const notices=await source('./ASSETS.md');
   assert.doesNotMatch(notices,/\/data_drive\/|\/home\/[^/]+\/|192\.168\.|127\.0\.0\.1|development-proposals/);

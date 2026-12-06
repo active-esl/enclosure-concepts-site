@@ -25,7 +25,9 @@ checksum-verified artifact staging and accompanying source and licence material.
   its Linux-screen concept. This does not grant new rights to third parties.
 - Three.js 0.160.0, downloaded from `https://unpkg.com/three@0.160.0/`.
   MIT licence retained in `vendor/THREE-LICENSE.txt`; upstream notices preserved.
-  No CDN imports remain at runtime. Loader dependency BufferGeometryUtils is vendored.
+  No CDN imports remain at runtime. Pages stages the six files from the exact
+  upstream URLs and SHA256 hashes in `vendor.json`, including BufferGeometryUtils
+  and the licence. Upstream generated files are not copied into Git history.
 
 | Vendored path | SHA256 |
 | --- | --- |

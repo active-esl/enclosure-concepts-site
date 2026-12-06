@@ -1,10 +1,12 @@
 name: Concept tests
 
 on:
-  pull_request:
-    branches: [main]
   push:
-    branches: [main]
+    branches: ['**']
+
+# Only repository writers can push these branches. Do not execute public/fork
+# pull-request code on the persistent deployment worker. A fork contribution
+# must first be reviewed and promoted to a repository-owned branch by a writer.
 
 permissions:
   contents: read
@@ -22,8 +24,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$RUNNER_NAME" = esl-proxmox-runner
-          identity=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
-            --jq '.jobs[] | select(.name == "Concept checks" and .status == "in_progress") | [.runner_id, .runner_name] | @tsv')
+          identity=$(curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" | \
+            python3 -c 'import json,sys; print("\n".join(str(j["runner_id"])+"\t"+j["runner_name"] for j in json.load(sys.stdin)["jobs"] if j["name"]=="Concept checks" and j["status"]=="in_progress"))')
           test "$identity" = $'64\tesl-proxmox-runner'
       - uses: actions/checkout@v7
         with:
@@ -31,8 +35,7 @@ jobs:
       - name: Check Linux concept and input helpers
         run: |
           set -euo pipefail
-          node --test linux-screen/concept.test.mjs linux-screen/exchange.test.mjs linux-screen/mapping.test.mjs
-          node --test deploy/stage-linux-runtime.test.mjs
+          node --test linux-screen/*.test.mjs deploy/stage-linux-*.test.mjs
           node --check linux-screen/screen.mjs
           node --check linux-screen/fullscreen.mjs
           node --check site-nav.js

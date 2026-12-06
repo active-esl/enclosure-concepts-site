@@ -10,6 +10,7 @@ import { attachFullscreen } from './fullscreen.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('model'), status = $('status'), flat = $('flat');
+$('browser-mode').textContent = `Browser isolation: ${crossOriginIsolated ? 'enabled' : 'disabled'}; single-CPU guest.`;
 addEventListener('error', event => { status.textContent = `Page error: ${event.message}`; });
 addEventListener('unhandledrejection', event => { status.textContent = `Page error: ${event.reason?.message ?? event.reason}`; });
 const flatCtx = flat.getContext('2d');
@@ -232,7 +233,7 @@ for (const type of ['keydown', 'keyup']) canvas.addEventListener(type, event => 
 });
 canvas.addEventListener('blur', release);
 canvas.addEventListener('pointercancel', release);
-canvas.addEventListener('lostpointercapture', () => { vm?.evdev?.releaseAll(); pointerId = null; });
+canvas.addEventListener('lostpointercapture', event => { if (pointerId === event.pointerId) release(); });
 addEventListener('blur', release);
 document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 addEventListener('pagehide', () => { release(); vm?.stop(); });

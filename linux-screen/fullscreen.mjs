@@ -3,6 +3,7 @@ import { fitRect, uvToGuest } from './mapping.mjs';
 export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onError}) {
   const active = () => document.fullscreenElement === flat;
   const release = () => getVm()?.evdev?.releaseAll();
+  let pointerId = null;
   button.onclick = async () => {
     if (!getVm()) return;
     try { details.open = true; await flat.requestFullscreen(); flat.focus(); }
@@ -20,7 +21,7 @@ export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onE
   flat.addEventListener('pointermove',move);
   flat.addEventListener('pointerdown',event => {
     if (!move(event)) return;
-    flat.focus(); flat.setPointerCapture(event.pointerId);
+    flat.focus(); pointerId = event.pointerId; flat.setPointerCapture(event.pointerId);
     if (buttons[event.button] !== undefined) getVm()?.evdev?.tabletButton(buttons[event.button],true);
     event.preventDefault();
   });
@@ -28,6 +29,7 @@ export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onE
     if (!active()) return;
     move(event);
     if (buttons[event.button] !== undefined) getVm()?.evdev?.tabletButton(buttons[event.button],false);
+    pointerId = null;
     if (flat.hasPointerCapture(event.pointerId)) flat.releasePointerCapture(event.pointerId);
   });
   flat.addEventListener('wheel',event => {
@@ -44,5 +46,6 @@ export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onE
     const code = keyCodes[event.code];
     if (code !== undefined) { getVm()?.evdev?.key(code,type==='keydown'); event.preventDefault(); }
   });
-  for(const type of ['blur','pointercancel','lostpointercapture']) flat.addEventListener(type,release);
+  for(const type of ['blur','pointercancel']) flat.addEventListener(type,()=>{pointerId=null;release();});
+  flat.addEventListener('lostpointercapture',event=>{if(pointerId===event.pointerId){pointerId=null;release();}});
 }
