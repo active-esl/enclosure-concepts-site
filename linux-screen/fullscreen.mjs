@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 import { fitRect, uvToGuest } from './mapping.mjs';
+import {createMouseButtons} from './mouse-buttons.mjs';
 export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onError}) {
   const active = () => document.fullscreenElement === flat;
-  const release = () => getVm()?.evdev?.releaseAll();
+  const mouse=createMouseButtons(getVm,buttons);
+  const release = () => {mouse.release();getVm()?.evdev?.releaseAll();};
   let pointerId = null;
   button.onclick = async () => {
     if (!getVm()) return;
@@ -12,6 +14,7 @@ export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onE
   document.addEventListener('fullscreenchange',release);
   function move(event) {
     if (!active()) return null;
+    if(pointerId!==null)mouse.sync(event.buttons);
     const r = flat.getBoundingClientRect();
     const fit = fitRect(r.width,r.height,flat.width,flat.height);
     const p = uvToGuest((event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height,fit,r.width,r.height);
@@ -22,13 +25,13 @@ export function attachFullscreen({flat,button,details,getVm,keyCodes,buttons,onE
   flat.addEventListener('pointerdown',event => {
     if (!move(event)) return;
     flat.focus(); pointerId = event.pointerId; flat.setPointerCapture(event.pointerId);
-    if (buttons[event.button] !== undefined) getVm()?.evdev?.tabletButton(buttons[event.button],true);
+    mouse.sync(event.buttons);
     event.preventDefault();
   });
   flat.addEventListener('pointerup',event => {
     if (!active()) return;
     move(event);
-    if (buttons[event.button] !== undefined) getVm()?.evdev?.tabletButton(buttons[event.button],false);
+    mouse.release();
     pointerId = null;
     if (flat.hasPointerCapture(event.pointerId)) flat.releasePointerCapture(event.pointerId);
   });

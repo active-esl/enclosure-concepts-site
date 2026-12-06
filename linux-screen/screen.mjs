@@ -7,6 +7,7 @@ import { createKernel, MemoryFs, FsError, DOM_CODE_TO_LINUX, BTN_LEFT, BTN_MIDDL
 import { fitRect, uvToGuest } from './mapping.mjs';
 import { createExchange } from './exchange.mjs';
 import { attachFullscreen } from './fullscreen.mjs';
+import {createMouseButtons} from './mouse-buttons.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('model'), status = $('status'), flat = $('flat');
@@ -116,7 +117,7 @@ $('download').onclick = () => {
   } catch(error) { $('file-status').textContent=error.message; }
 };
 let pointerId = null, screenFocused = false;
-const release = () => { vm?.evdev?.releaseAll(); pointerId = null; screenFocused = false; };
+const release = () => { mouse.release(); vm?.evdev?.releaseAll(); pointerId = null; screenFocused = false; };
 term.onData(data => vm?.write(data));
 $('diagnostics').addEventListener('toggle', () => {
   if ($('diagnostics').open) { fit.fit(); vm?.resize(term.cols, term.rows); }
@@ -198,25 +199,27 @@ function locate(event) {
 }
 function move(event) {
   if (!screenMode || !vm) return null;
+  if(pointerId!==null)mouse.sync(event.buttons);
   const p = locate(event);
   if (p) vm.evdev?.moveTo(p.x, p.y);
   return p;
 }
 const buttons = [BTN_LEFT, BTN_MIDDLE, BTN_RIGHT];
+const mouse=createMouseButtons(()=>vm,buttons);
 attachFullscreen({flat,button:$('fullscreen'),details:$('diagnostics'),getVm:()=>vm,
   keyCodes:DOM_CODE_TO_LINUX,buttons,onError:text=>{status.textContent=text;}});
 canvas.addEventListener('pointerdown', event => {
   if (!screenMode || !vm || pointerId !== null || !move(event)) return;
   screenFocused = true; pointerId = event.pointerId;
   canvas.focus(); canvas.setPointerCapture(event.pointerId);
-  if (buttons[event.button] !== undefined) vm.evdev?.tabletButton(buttons[event.button], true);
+  mouse.sync(event.buttons);
   event.preventDefault();
 });
 canvas.addEventListener('pointermove', move);
 canvas.addEventListener('pointerup', event => {
   if (event.pointerId !== pointerId) return;
   move(event);
-  if (buttons[event.button] !== undefined) vm?.evdev?.tabletButton(buttons[event.button], false);
+  mouse.release();
   pointerId = null;
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
 });

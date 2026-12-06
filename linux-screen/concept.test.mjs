@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateManifest} from '../deploy/stage-linux-runtime.mjs';
+import {runInNewContext} from 'node:vm';
 const source = path => readFile(new URL(path,import.meta.url),'utf8');
 test('Linux is linked from the public gallery and shared navigation',async()=>{
   const [gallery,nav,page]=await Promise.all([source('../index.html'),source('../site-nav.js'),source('./index.html')]);
@@ -11,6 +12,15 @@ test('Linux is linked from the public gallery and shared navigation',async()=>{
   assert.match(nav,/id: "linux-screen"/);
   assert.match(page,/data-concept="linux-screen" data-mode="live"/);
   assert.match(page,/\.\.\/site-nav\.js/);
+});
+test('Linux navigation falls back to live from Inspect and Still views',async()=>{
+  const nav=await source('../site-nav.js');
+  for(const mode of ['inspect','still','live','look']){
+    const el={dataset:{root:'../',concept:'eth',mode},innerHTML:''};
+    runInNewContext(nav,{document:{getElementById:()=>el,body:{classList:{add(){}}}},window:{addEventListener(){}},localStorage:{getItem:()=>null}});
+    assert.match(el.innerHTML,/href="\.\.\/linux-screen\/"[^>]*>Linux<\/a>/);
+    assert.doesNotMatch(el.innerHTML,/href="undefined"/);
+  }
 });
 test('runtime stays offline and uses only the explicit memory exchange mount',async()=>{
   const [js,page]=await Promise.all([source('./screen.mjs'),source('./index.html')]);
