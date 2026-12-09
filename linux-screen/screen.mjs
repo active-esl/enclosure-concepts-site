@@ -175,8 +175,8 @@ function setMode(useScreen) {
   $('screen-mode').setAttribute('aria-pressed', String(useScreen));
   $('orbit-mode').setAttribute('aria-pressed', String(!useScreen));
   $('hint').textContent = useScreen
-    ? 'Use screen: click the lit display, then type. Click Use screen again to orbit. Escape releases focus.'
-    : 'Orbit model: drag to rotate, scroll to zoom. Select Use screen to send input to Linux.';
+    ? 'Use screen: first open a terminal with Open demo apps, or click the terminal icon at the top left of the Linux desktop. Click inside the terminal window on the device display, then type. Click Use screen again to orbit. Escape releases focus.'
+    : 'Orbit model: drag to rotate, scroll to zoom. To type in Linux, choose Open demo apps to open a terminal, select Use screen, then click inside the terminal window on the device display.';
 }
 $('screen-mode').onclick = () => setMode(!screenMode);
 $('orbit-mode').onclick = () => setMode(false);

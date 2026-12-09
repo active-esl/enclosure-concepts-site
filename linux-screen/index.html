@@ -46,10 +46,15 @@ footer { padding: 12px 24px; color: #8ca3b5; font-size: 12px; }
 <button id="fullscreen" disabled>Full-screen desktop</button>
 </nav>
 <div id="status" role="status">Loading model…</div>
-<div id="hint">Orbit model: drag to rotate, scroll to zoom. Select Use screen to send input to Linux.</div>
+<div id="hint">Start Linux, then choose Open demo apps to open a terminal. Select Use screen, click inside the terminal window on the device display, then type. Orbit model lets you rotate and zoom the model.</div>
 <canvas id="model" tabindex="0" aria-label="AESL 3D Linux screen"></canvas>
 <details><summary>How to use this concept</summary>
-<p>Choose <b>Start Linux</b>, then <b>Face screen</b>. <b>Open demo apps</b> starts a native Wayland terminal and flower demo; allow a few seconds. Toggle <b>Use screen</b> to send input to Linux, then click the display before typing. Toggle it again to move the model.</p>
+<ol>
+<li>Choose <b>Start Linux</b> and wait for the Linux desktop, then choose <b>Face screen</b>.</li>
+<li>Choose <b>Open demo apps</b> to open a terminal and the flower demo; allow a few seconds.</li>
+<li>Select <b>Use screen</b>, then click <b>inside the terminal window on the device display</b> before typing. Clicking the desktop background does not open a terminal or accept text.</li>
+</ol>
+<p>Alternatively, with <b>Use screen</b> selected, click the <b>terminal icon at the top left of the Linux desktop</b> to open a terminal, then click inside its window. Use screen only redirects mouse and keyboard input to Linux; it does not open an app. Toggle it again to move the model. Escape releases keyboard focus.</p>
 <p><b>Full-screen desktop</b> opens the desktop without the model. Press Escape to return. Reset discards the guest session and all exchanged files; download wanted files first.</p>
 <p>This is our ARM64 userspace running on unkernel's WebAssembly Linux kernel, not the physical board's BSP or a hardware test. Networking, USB passthrough, persistent storage and WebXR are not enabled. Desktop browsers with WebGL and enough memory work best.</p>
 <p><a href="./ASSETS.md">Build identity, sources and licences</a> · <a href="./BUILDING.md">Rebuild instructions</a> · <a href="../handheld-eth/assembly.html">Inspect the POE enclosure</a></p>

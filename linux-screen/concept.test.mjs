@@ -35,6 +35,17 @@ test('full-screen exits explicitly and releases guest input',async()=>{
   assert.match(js,/fullscreenchange',release/);
   assert.match(js,/pointercancel/);
 });
+test('screen hints explain opening and focusing a terminal before typing',async()=>{
+  const [js,page]=await Promise.all([source('./screen.mjs'),source('./index.html')]);
+  const activeHint=js.match(/\? '(Use screen:[^']+)'/)[1];
+  assert.match(activeHint,/open a terminal with Open demo apps/);
+  assert.match(activeHint,/terminal icon at the top left/);
+  assert.match(activeHint,/Click inside the terminal window on the device display, then type/);
+  assert.match(page,/<div id="hint">[^<]*Open demo apps[^<]*terminal window[^<]*then type/);
+  assert.match(page,/Choose <b>Open demo apps<\/b> to open a terminal/);
+  assert.match(page,/terminal icon at the top left of the Linux desktop/);
+  assert.match(page,/Use screen only redirects mouse and keyboard input to Linux; it does not open an app/);
+});
 test('PR-controlled workflows do not execute on the persistent deployment worker',async()=>{
   const workflow=await source('../.github/workflows/concept-tests.yml');
   assert.match(workflow,/\n  push:/);
