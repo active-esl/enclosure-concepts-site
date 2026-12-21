@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {makePcbSurfacesOpaque} from './pcb-materials.mjs';
 
 const $ = id => document.getElementById(id);
 const controlsIds=['viewPcb','viewAssembled','viewExploded','fit','top','bottom','side','explode','spread','showPcb','showBody','showBase','showLabels','allParts','hideParts'];
@@ -29,6 +30,7 @@ async function start(){
   const [manifest,gltf,bodyGeo,baseGeo]=await Promise.all([
     fetch('manifest.json').then(r=>{if(!r.ok)throw Error('Component manifest unavailable');return r.json();}),
     new GLTFLoader().loadAsync('pcb-assembly.glb'),new STLLoader().loadAsync('kettle-body.stl'),new STLLoader().loadAsync('kettle-base.stl')]);
+  makePcbSurfacesOpaque(gltf.scene,manifest.parts.map(part=>part.id));
   const pcb=new THREE.Group();pcb.name='populated-pcb';pcb.rotation.y=Math.PI/2;pcb.scale.setScalar(1000);pcb.position.y=manifest.pcb_bottom_z_mm;pcb.add(gltf.scene);scene.add(pcb);
   const shellMaterial=new THREE.MeshStandardMaterial({color:0xc2d7e5,transparent:true,opacity:.25,roughness:.65,depthWrite:false,side:THREE.DoubleSide});
   const body=new THREE.Mesh(bodyGeo,shellMaterial);body.rotation.x=-Math.PI/2;body.visible=false;scene.add(body);
