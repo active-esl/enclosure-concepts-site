@@ -9,6 +9,14 @@
 
   const concepts = [
     {
+      id: "kettlecompanion",
+      label: "KettleCompanion",
+      maturity: "wip",
+      look: `${root}kettlecompanion/`,
+      inspect: `${root}kettlecompanion/`,
+      still: `${root}kettlecompanion/still.png`,
+    },
+    {
       id: "slim",
       label: "Slim",
       maturity: "public",
