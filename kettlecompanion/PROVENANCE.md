@@ -36,16 +36,26 @@ was generated from its matching original OpenSCAD source, without redesign.
 No explicit upstream enclosure licence was found in the source checkout.
 The enclosure is included under the same rights confirmation and explicit
 publication authorisation given by Alex on 21 December 2026.
+The generated base is stored as standard binary STL: all 26,212 facets and
+their order/winding are retained. Float32 coordinate quantisation is at most
+0.000000953 mm relative to the original ASCII export; no geometry is trimmed
+or scaled. The earlier ASCII export remains in the first review commit.
 
 KiCad CLI 10.0.6 produced the native model; OpenSCAD 2021.01 produced the base
 and diagnostic intersections. Viewer: Three.js 0.160.0 (MIT), loaded from
 unpkg.com. Network access is required; this is not an offline viewer.
 
-The provisional board pose puts its underside on the old header-support top,
-Z=-0.4704 mm. OpenSCAD found a nonempty substrate/body intersection at two
-USB-end corners (about 1.409 mm³ total). The overlay is diagnostic, sampled
-from native arcs; it is not a tolerance/retention/component/cable fit study.
-Base contact produced a non-manifold coplanar result, not a clearance pass.
+R2 retains the centred board pose and underside at the old header-support top,
+Z=-0.4704 mm. The USB-end native corner radii changed from 1 to 3 mm; overall
+25.4 × 34.3 mm dimensions, all component/pad centres and the enclosure are
+unchanged. This removes the R1 corner intersections (about 1.409 mm³).
+OpenSCAD finds no body intersection with a 0.3 mm substrate envelope. Boxes
+containing all 35 nominal component meshes, expanded by 0.2 mm, clear body and
+base. Direct component-mesh Boolean results were rejected because some source
+meshes are not closed solids. The seated base/substrate result has effectively
+zero volume; a 0.005 mm numerical lift removes contact. This is intended seating,
+not a clearance gap or retention approval. Maximum manufacturer envelopes,
+physical fit, print tolerances and plug/cable clearance remain unqualified.
 
 Silkscreen now uses the product name on the front and back, PCB REV A on the
 underside (first prototype PCB revision, not firmware/spec version), and BOOT/RESET
@@ -55,8 +65,12 @@ original DD cube: original outer vertices/proportions retained, internal fold
 joins cleaned, fine shadow omitted, 0.25 mm strokes. Its source hash is recorded
 in manifest.json. It is not the unrelated device-node concept mark.
 
-Native DRC: four USB hole-clearance errors, 103 unconnected items and library
-warnings. No silkscreen overlap, copper/edge-clearance or text-height violations
+Native DRC: no USB hole-clearance errors, 103 unconnected items and 35 library
+footprint differences. Four aliased outer ground lands now use 0.5 rather than
+0.25 roundrect ratio, retaining their 0.6 × 1.14 mm envelopes and centres.
+Locating holes and all four through-hole shell anchors are unchanged. RESET
+silk moved 1.2 mm along the edge to clear the new radius. No silkscreen overlap,
+copper/edge-clearance or text-height violations
 are reported. No native shorts or copper-edge-clearance errors
 in the final candidate. Courtyard boxes do not overlap; this is not independent
 layout approval. Power, RF/antenna, LED and assembly questions remain open.

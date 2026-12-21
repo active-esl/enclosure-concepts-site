@@ -26,14 +26,16 @@ async function start(){
   for(const [x,y,z,power] of [[35,90,35,2.2],[-60,40,-20,.8],[15,-80,-50,1.7]]){
     const light=new THREE.DirectionalLight(0xffffff,power);light.position.set(x,y,z);scene.add(light);
   }
-  const [manifest,gltf,bodyGeo,baseGeo,clashGeo]=await Promise.all([
+  const [manifest,gltf,bodyGeo,baseGeo]=await Promise.all([
     fetch('manifest.json').then(r=>{if(!r.ok)throw Error('Component manifest unavailable');return r.json();}),
-    new GLTFLoader().loadAsync('pcb-assembly.glb'),new STLLoader().loadAsync('kettle-body.stl'),new STLLoader().loadAsync('kettle-base.stl'),new STLLoader().loadAsync('body-intersection.stl')]);
+    new GLTFLoader().loadAsync('pcb-assembly.glb'),new STLLoader().loadAsync('kettle-body.stl'),new STLLoader().loadAsync('kettle-base.stl')]);
   const pcb=new THREE.Group();pcb.name='populated-pcb';pcb.rotation.y=Math.PI/2;pcb.scale.setScalar(1000);pcb.position.y=manifest.pcb_bottom_z_mm;pcb.add(gltf.scene);scene.add(pcb);
   const shellMaterial=new THREE.MeshStandardMaterial({color:0xc2d7e5,transparent:true,opacity:.25,roughness:.65,depthWrite:false,side:THREE.DoubleSide});
   const body=new THREE.Mesh(bodyGeo,shellMaterial);body.rotation.x=-Math.PI/2;body.visible=false;scene.add(body);
   const base=new THREE.Mesh(baseGeo,new THREE.MeshStandardMaterial({color:0x719cb8,roughness:.7,side:THREE.DoubleSide}));base.rotation.x=-Math.PI/2;base.visible=false;scene.add(base);
-  const clash=new THREE.Mesh(clashGeo,new THREE.MeshBasicMaterial({color:0xff3344,depthTest:false,side:THREE.DoubleSide}));clash.rotation.x=-Math.PI/2;clash.renderOrder=10;clash.visible=false;scene.add(clash);
+  const clashGeo=manifest.fit_checks?null:await new STLLoader().loadAsync('body-intersection.stl');
+  const clash=clashGeo?new THREE.Mesh(clashGeo,new THREE.MeshBasicMaterial({color:0xff3344,depthTest:false,side:THREE.DoubleSide})):new THREE.Group();clash.rotation.x=-Math.PI/2;clash.renderOrder=10;clash.visible=false;scene.add(clash);
+  if(manifest.fit_checks){$('showClashes').checked=false;$('showClashes').disabled=true;}
   const parts=new Map(),initial=new Map(),centres=new Map(),labelNodes=[];
   const root=gltf.scene.children[0];
   for(const record of manifest.parts){

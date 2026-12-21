@@ -1,7 +1,7 @@
 {
   "id": "kettlecompanion",
   "title": "KettleCompanion PCB & enclosure",
-  "build_id": "kc-populated-r1-73a7f716e14b",
+  "build_id": "kc-populated-r2-57d304631944",
   "fitted_count": 35,
   "test_pads": 13,
   "dnp_references": [
@@ -14,8 +14,8 @@
     1.6
   ],
   "pcb_bottom_z_mm": -0.4704,
-  "pcb_pose": "Trial pose: board centred on kettle axis; bottom at old header-support top. Not fit-approved.",
-  "board_source_sha256": "73a7f716e14b05a8d25045a871efc81d7e90dc9d2c66f8bb797c02509c1c9f0c",
+  "pcb_pose": "Board centred on kettle axis; underside seated on original header supports. Nominal CAD clearance checked; physical fit/retention not approved.",
+  "board_source_sha256": "57d3046319441f7e12251472244805d164d0af9fa0eef0d891a988ac4be3f9de",
   "native_pin_nets_equal": true,
   "courtyard_screen": "No overlapping footprint courtyard AABBs; not full DRC/layout approval",
   "silkscreen": {
@@ -29,7 +29,11 @@
     "logo": "Original DD cube mono adaptation on B.SilkS: outer vertices retained, fold joins cleaned, fine shadow omitted",
     "logo_source_sha256": "1d71fae61009ca7c2de2b79f2645aee01286587be4201cf07770d280383e40db",
     "logo_stroke_mm": 0.25,
-    "references": "Moved to F.Fab; no component references/outlines printed beneath parts"
+    "references": "Moved to F.Fab; no component references/outlines printed beneath parts",
+    "reset_label_move_mm": [
+      0,
+      -1.2
+    ]
   },
   "service_pads": {
     "pitch_mm": 1.27,
@@ -538,5 +542,13 @@
       "label": "KiCad package model library and licence",
       "url": "https://gitlab.com/kicad/libraries/kicad-packages3D"
     }
-  ]
+  ],
+  "fit_checks": {
+    "substrate_body_margin_mm": 0.3,
+    "nominal_component_envelope_margin_mm": 0.2,
+    "represented_components": 35,
+    "base": "Seating contact; no positive-depth intrusion above 0.005 mm numerical lift",
+    "usb_end_radius_mm": 3.0,
+    "limits": "Nominal CAD checks only. Physical fit, maximum component dimensions, plug/cable and retention remain unqualified."
+  }
 }
