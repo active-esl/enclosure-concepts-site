@@ -27,17 +27,19 @@
   "assets": {
     "PROVENANCE.md": "d9729ef236971f2e9e9dc2923a3a69812633a15f0ceec9e91793d7215ffc1a28",
     "SERVICE-INTERFACE.md": "645ed46e4b02bd00a333940529171a66f36642bde4ef42bf78d2a22d7abf5f41",
-    "assembled.png": "bce726deee1eb802eedc3735255f66ed504d455ad462ed5b6d4cfd46cc9f2cdc",
-    "exploded.png": "9bbed1e2866b6698af5eda9c0c5125995105e313fc80212e4b99d9b57f31b0bc",
+    "assembled.png": "dc008613e9a73e0ebb83b9b9aff2e9033375268cccef3b3d2dfbba7a3d3edbfe",
+    "exploded.png": "4336f42e681ddf8249bf8e013aa911ef273959b90575476b6b986b36cbc69de3",
     "index.html": "94645e1a642d0f059a7dadf9efa423df54d701990e96c1345dfff647e36de1d7",
     "kettle-base.stl": "d4e408169a4cae94300d247825e53ba9d01d201fdd8e3c5c2f3d998959d2cbf1",
     "kettle-body.stl": "964bea916732f76349b3e1174b9ce103b52942ac4fc0fb213546b72a76ea9114",
     "manifest.json": "ca246b51db4d3648b1d731aa126067b9708c8a1239c7823942c264178878fdb5",
     "pcb-assembly.glb": "5618dac25a8fcdd0606e3e1ce0b0602a7cfa01e69e80efc4468f3f5b8d03388e",
+    "pcb-materials.mjs": "c2193aba80182bf5c46d2afdc10c3fa2ccb471fef898b8c484640d151b0720ec",
+    "pcb-materials.test.mjs": "306cda01c17abd8fdcb6ac78a4c545edf1cbe0badaf51c12ff97cfcdf428ad48",
     "review.css": "72ea193993305beb38cf1a13869290123e1184aca7cfe07d0f4f873f7b69a890",
-    "review.js": "5dcae2c35bc22ae713a23e58787504ded5c31741c7073651c6b9b00b937772d2",
-    "still.png": "c8a89659eec662f69fffb3eb541eeded3aef293a4cb4fd6ca78d9256585727ce",
-    "top.png": "d392a0cb05e0647e8debae7b3ecb4e9ea9607770aff7001353f93c5afe4cf59e",
-    "underside.png": "6ed6db682193fd5ac5798a20528fe23dfdfd02867aeac3e80f96d0f9445e9838"
+    "review.js": "66249d08467c43546c4898bd8c6e988c1d1c671806ab1268da32a599ebff6820",
+    "still.png": "75f97e3cfccd2ab500d155a33c5e35b96f1453adc0aef16564a4d284bab57176",
+    "top.png": "6e305ce3b20dd6272d5e00245d4b6a699248140ff1f14bca955334f012d849b1",
+    "underside.png": "ecf2267c76120ab8f86bf87cf9c2f82f96436d263ab147654267d19c6a35e17e"
   }
 }

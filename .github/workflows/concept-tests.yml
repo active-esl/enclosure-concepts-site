@@ -39,7 +39,7 @@ jobs:
       - name: Check Linux concept and input helpers
         run: |
           set -euo pipefail
-          node --test linux-screen/*.test.mjs deploy/stage-linux-*.test.mjs
+          node --test linux-screen/*.test.mjs deploy/stage-linux-*.test.mjs kettlecompanion/*.test.mjs
           node --check linux-screen/screen.mjs
           node --check linux-screen/fullscreen.mjs
           node --check site-nav.js
