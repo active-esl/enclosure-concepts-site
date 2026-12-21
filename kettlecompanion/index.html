@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KettleCompanion — populated PCB &amp; enclosure review</title>
+  <meta name="description" content="Review the component-complete KettleCompanion ESP32-S3 placement and existing kettle enclosure. Explode the assembly, isolate components and inspect model provenance." />
+  <link rel="canonical" href="https://concepts.active-esl.com/kettlecompanion/" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="KettleCompanion — populated PCB & enclosure" />
+  <meta property="og:description" content="Interactive engineering review: 35 fitted components, centred RGB LED, through-hole USB shell anchors and exploded kettle enclosure. Unrouted; not fit or manufacturing approval." />
+  <meta property="og:image" content="https://concepts.active-esl.com/kettlecompanion/still.png" />
+  <meta property="og:image:width" content="1280" /><meta property="og:image:height" content="960" />
+  <meta property="og:url" content="https://concepts.active-esl.com/kettlecompanion/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../site-nav.css" /><link rel="stylesheet" href="review.css" />
+</head>
+<body>
+  <div id="siteNav" data-root="../" data-concept="kettlecompanion" data-mode="inspect"></div>
+  <header><div><p class="eyebrow">Dynamic Devices · engineering review</p><h1>KettleCompanion</h1>
+    <p>Populated ESP32-S3 PCB &amp; existing kettle enclosure</p></div><a href="../">All concepts ↗</a></header>
+  <p class="warning">Unrouted placement for review — not a finished electrical design or fit approval. All 35 fitted parts are represented; model fidelity and remaining gaps are listed below.</p>
+  <main>
+    <section class="viewport-panel" aria-label="Interactive assembly review">
+      <div class="toolbar" role="group" aria-label="View presets">
+        <button id="viewPcb" aria-pressed="true">PCB</button><button id="viewAssembled" aria-pressed="false">Assembled</button><button id="viewExploded" aria-pressed="false">Exploded</button>
+        <button id="fit">Fit visible</button><button id="top">Top</button><button id="bottom">Underside</button><button id="side">USB side</button>
+      </div>
+      <div id="viewport"><p id="status" role="status">Loading the populated PCB and enclosure…</p><div id="tooltip" hidden></div></div>
+      <p class="hint">Drag to orbit · scroll to zoom · right-drag to pan · click a component to identify it</p>
+      <div class="sliders">
+        <label for="explode">Assembly separation <output id="explodeValue">0%</output><input id="explode" type="range" min="0" max="100" value="0" /></label>
+        <label for="spread">Separate PCB components <output id="spreadValue">0%</output><input id="spread" type="range" min="0" max="100" value="0" /></label>
+        <label for="opacity">Shell opacity <output id="opacityValue">25%</output><input id="opacity" type="range" min="5" max="100" value="25" /></label>
+      </div>
+    </section>
+    <aside aria-label="Assembly parts and component selection">
+      <h2>Parts</h2><div class="part-groups">
+        <label><input id="showPcb" type="checkbox" checked /> PCB substrate &amp; pads</label>
+        <label><input id="showBody" type="checkbox" /> Kettle body</label>
+        <label><input id="showBase" type="checkbox" /> Base &amp; existing supports</label>
+        <label><input id="showLabels" type="checkbox" /> Component references</label>
+        <label><input id="showClashes" type="checkbox" checked /> Wall clashes (red; assembled pose only)</label>
+      </div>
+      <div class="toolbar"><button id="allParts">Show all PCB parts</button><button id="hideParts">Hide PCB parts</button></div>
+      <label class="search-label" for="search">Find a component</label><input id="search" type="search" placeholder="Reference, part number or value" />
+      <p id="count" class="muted">35 fitted components</p><div id="parts"></div>
+    </aside>
+  </main>
+  <section id="selection" aria-live="polite"><h2>Component detail</h2><p>Select a component in the view or list to inspect its part number and model source.</p></section>
+  <section class="notes"><div><h2>What this model represents</h2>
+    <ul><li>25.4 × 34.3 mm rounded board; nominal 1.6 mm stack. One centred, upward-facing RGB LED.</li>
+      <li>35 fitted references from the service-access schematic, both BOOT/RESET switches, thirteen test pads and two unpopulated tuning footprints.</li>
+      <li>The compact service/JTAG array uses 1.27 mm pitch and 0.8 mm pads (5.88 × 3.34 mm copper envelope). It retains all ten original nets and adds USB 5 V, D− and D+ for cable-free tests. RESET/BOOT can be pulled low by the jig. No connector is fitted; use the documented custom pinout, not an assumed ARM cable. <a href="SERVICE-INTERFACE.md">Pinout, matched Harwin pogo parts, sourcing and jig limits</a>.</li>
+      <li>The selected HRO USB-C socket has four soldered through-hole metal shell anchors; electrical contacts are SMT. Plastic pegs are separate.</li>
+      <li>Front silkscreen: KettleCompanion and BOOT/RESET beside their switches. Underside: the original DD cube adapted for one-colour printing, the product name and PCB REV A. Component references/outlines remain on the fabrication layer, not under parts in the silkscreen.</li>
+      <li>The unchanged ESPkettle14 body and a base generated from its matching OpenSCAD source are separate review parts.</li></ul>
+    <h3>Model fidelity</h3><p>32 components use nominal KiCad package CAD, not manufacturer-exact cosmetics or guaranteed worst-case heights. USB, LED and RF inductor use detailed supplier-linked meshes. The USB is registered against its drawing and anchor/peg landmarks. The inductor mesh width and the LED model’s polarity marking remain unqualified.</p>
+    <p>The board is shown in a <strong>new proposed placement</strong>, not the older incomplete PCB. It has no routing or final antenna yet. Geometry alone does not establish circuit correctness, EMC, optical performance or assembly yield.</p>
+    <p>Native KiCad DRC currently reports four USB pad-to-locating-hole clearance errors (0.2194 mm against a 0.25 mm rule), 103 unconnected items and library warnings. The cleaned silkscreen has no reported overlap, copper-clearance, edge-clearance or text-height violations. The service schematic has no ERC errors and one existing isolated RF-label warning. No clearance rule has been relaxed to hide findings.</p>
+  </div><div><h2>Fit is not yet approved</h2>
+    <p><strong>Confirmed diagnostic clash:</strong> an OpenSCAD intersection of the actual body STL and sampled native board outline finds two corner overlaps at the USB end in the current pose. Red highlights show these regions when the PCB is not exploded. The fixed outline has not been silently trimmed or scaled.</p>
+    <p>The initial pose centres the PCB under the kettle and puts its underside at the old header-support top. Those supports were designed for Wemos headers, which this board omits. The base/substrate check returns a non-manifold coplanar-contact result, not a clearance pass. Retention, actual board height, socket insertion and cable overmould clearance still need review.</p>
+    <p>The proposed socket is 1.21 mm farther outward than the older placement, giving nominal 0.99 mm shell overhang. This does not by itself approve enclosure fit. Power margins, LED identity/handling and MCU assembly-process findings also remain open.</p>
+    <h3>Downloads</h3><ul><li><a href="pcb-assembly.glb" download>Populated PCB model (GLB)</a></li><li><a href="kettle-body.stl" download>Existing kettle body (STL)</a></li><li><a href="kettle-base.stl" download>Base and supports (STL)</a></li><li><a href="manifest.json">Component list, coordinates and model provenance</a></li><li><a href="review-checks.json">Native checks, fit result and asset hashes</a></li><li><a href="PROVENANCE.md">Sources and model limitations</a></li><li><a href="still.png">PCB review still</a></li></ul>
+    <p class="muted">The mesh downloads are review geometry, not manufacturing outputs. KiCad package models: <a href="https://gitlab.com/kicad/libraries/kicad-packages3D">library authors and licence</a>. Supplier geometry: <a href="https://jlcpcb.com/partdetail/C165948">USB</a>, <a href="https://jlcpcb.com/partdetail/C2843785">LED</a>, <a href="https://jlcpcb.com/partdetail/C913699">inductor</a>.</p>
+  </div></section>
+  <footer><span id="build">KettleCompanion review R1</span> · Assisted-by: Briar · Not approved for manufacture</footer>
+  <p class="hint">Silkscreen review stills: <a href="top.png">Top and button labels</a> · <a href="underside.png">Underside DD cube</a></p>
+  <script src="../site-nav.js" defer></script>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="review.js"></script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+{
+  "id": "kettlecompanion",
+  "title": "KettleCompanion PCB & enclosure",
+  "build_id": "kc-populated-r1-73a7f716e14b",
+  "fitted_count": 35,
+  "test_pads": 13,
+  "dnp_references": [
+    "C15",
+    "C16"
+  ],
+  "board_mm": [
+    25.4,
+    34.3,
+    1.6
+  ],
+  "pcb_bottom_z_mm": -0.4704,
+  "pcb_pose": "Trial pose: board centred on kettle axis; bottom at old header-support top. Not fit-approved.",
+  "board_source_sha256": "73a7f716e14b05a8d25045a871efc81d7e90dc9d2c66f8bb797c02509c1c9f0c",
+  "native_pin_nets_equal": true,
+  "courtyard_screen": "No overlapping footprint courtyard AABBs; not full DRC/layout approval",
+  "silkscreen": {
+    "name": "KettleCompanion",
+    "front_buttons": {
+      "SW1": "RESET",
+      "SW2": "BOOT"
+    },
+    "pcb_revision": "A",
+    "revision_marking": "PCB REV A on B.SilkS",
+    "logo": "Original DD cube mono adaptation on B.SilkS: outer vertices retained, fold joins cleaned, fine shadow omitted",
+    "logo_source_sha256": "1d71fae61009ca7c2de2b79f2645aee01286587be4201cf07770d280383e40db",
+    "logo_stroke_mm": 0.25,
+    "references": "Moved to F.Fab; no component references/outlines printed beneath parts"
+  },
+  "service_pads": {
+    "pitch_mm": 1.27,
+    "pad_diameter_mm": 0.8,
+    "copper_envelope_mm": [
+      5.88,
+      3.34
+    ],
+    "signals": {
+      "TP1": "/GND",
+      "TP2": "/3V3",
+      "TP3": "/CHIP_PU",
+      "TP4": "/BOOT_N",
+      "TP5": "/UART_TX",
+      "TP6": "/UART_RX",
+      "TP7": "/JTAG_TCK",
+      "TP8": "/JTAG_TMS",
+      "TP9": "/JTAG_TDI",
+      "TP10": "/JTAG_TDO",
+      "TP11": "/VBUS",
+      "TP12": "/USB_DM_PORT",
+      "TP13": "/USB_DP_PORT"
+    },
+    "interface": "Custom bare pads; matching pogo fixture or soldered leads, not a standard connector pinout"
+  },
+  "limits": [
+    "Unrouted placement; no PCB antenna designed yet.",
+    "PCB/body/base registration and retention are provisional; do not print or manufacture from this review.",
+    "32 models are nominal KiCad package CAD, not manufacturer-exact cosmetics or guaranteed height limits.",
+    "J1, D1 and L2 use detailed supplier-linked meshes; L2 model width and LED polarity marking remain unqualified.",
+    "Power margins, LED exact identity/process and MCU assembly process remain open."
+  ],
+  "parts": [
+    {
+      "id": "C1",
+      "label": "C1 \u00b7 CL10A475KO8NNNC",
+      "mpn": "CL10A475KO8NNNC",
+      "value": "4.7u 16V",
+      "lcsc": "C19666",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        21.6,
+        29.8,
+        0
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "C2 \u00b7 CL21A106KAYNNNE",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10u 25V",
+      "lcsc": "C15850",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        18.05,
+        20.8,
+        90
+      ]
+    },
+    {
+      "id": "C3",
+      "label": "C3 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        18.55,
+        17.0,
+        90
+      ]
+    },
+    {
+      "id": "C4",
+      "label": "C4 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        6.0,
+        22.8,
+        0
+      ]
+    },
+    {
+      "id": "C5",
+      "label": "C5 \u00b7 0402CG150J500NT",
+      "mpn": "0402CG150J500NT",
+      "value": "15p C0G initial",
+      "lcsc": "C1548",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        12.7,
+        8.3,
+        90
+      ]
+    },
+    {
+      "id": "C6",
+      "label": "C6 \u00b7 0402CG150J500NT",
+      "mpn": "0402CG150J500NT",
+      "value": "15p C0G initial",
+      "lcsc": "C1548",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        12.7,
+        10.3,
+        90
+      ]
+    },
+    {
+      "id": "C7",
+      "label": "C7 \u00b7 CL05A105KA5NQNC",
+      "mpn": "CL05A105KA5NQNC",
+      "value": "1u 25V X5R",
+      "lcsc": "C52923",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        2.1,
+        10.6,
+        0
+      ]
+    },
+    {
+      "id": "C8",
+      "label": "C8 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        2.1,
+        8.6,
+        0
+      ]
+    },
+    {
+      "id": "C9",
+      "label": "C9 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        12.7,
+        6.25,
+        0
+      ]
+    },
+    {
+      "id": "C10",
+      "label": "C10 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        12.25,
+        12.3,
+        90
+      ]
+    },
+    {
+      "id": "C11",
+      "label": "C11 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        7.5,
+        14.7,
+        0
+      ]
+    },
+    {
+      "id": "C12",
+      "label": "C12 \u00b7 CL05B104KO5NNNC",
+      "mpn": "CL05B104KO5NNNC",
+      "value": "100n 16V X7R",
+      "lcsc": "C1525",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        5.0,
+        14.7,
+        0
+      ]
+    },
+    {
+      "id": "C13",
+      "label": "C13 \u00b7 CL05A105KA5NQNC",
+      "mpn": "CL05A105KA5NQNC",
+      "value": "1u 25V X5R",
+      "lcsc": "C52923",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        2.1,
+        12.7,
+        0
+      ]
+    },
+    {
+      "id": "C14",
+      "label": "C14 \u00b7 CL21A106KAYNNNE",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10u 25V",
+      "lcsc": "C15850",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        19.9,
+        31.65,
+        0
+      ]
+    },
+    {
+      "id": "D1",
+      "label": "D1 \u00b7 XL-5050RGBC-2812B",
+      "mpn": "XL-5050RGBC-2812B",
+      "value": "XL-5050RGBC-2812B",
+      "lcsc": "C2843785",
+      "model": "Supplier-listed detailed CAD",
+      "position_mm": [
+        12.7,
+        17.15,
+        0
+      ],
+      "registration": "Body centred; terminals along X; rigid seating translation from supplier Zmin=-0.84. Polarity cosmetic marking remains unverified.",
+      "model_uuid": "a9ca194e8ca04309b7b9bbba9c7a433e"
+    },
+    {
+      "id": "J1",
+      "label": "J1 \u00b7 TYPE-C-31-M-12",
+      "mpn": "TYPE-C-31-M-12",
+      "value": "HRO TYPE-C-31-M-12",
+      "lcsc": "C165948",
+      "model": "Supplier-listed detailed CAD",
+      "position_mm": [
+        12.7,
+        31.61,
+        0
+      ],
+      "registration": "Four tab centres: supplier Y=-4.18/0 -> physical Y=+3.10/-1.08; peg line -> +2.60; shell front -> -3.68 mm. Drawing source 2020-12-08.",
+      "model_uuid": "617b05f9bba7410b96c001093d8189e4"
+    },
+    {
+      "id": "L1",
+      "label": "L1 \u00b7 MWSA0402S-2R2MT",
+      "mpn": "MWSA0402S-2R2MT",
+      "value": "2.2uH candidate",
+      "lcsc": "C408335",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        22.0,
+        21.0,
+        0
+      ]
+    },
+    {
+      "id": "L2",
+      "label": "L2 \u00b7 LQW15AN24NH00D",
+      "mpn": "LQW15AN24NH00D",
+      "value": "24nH / initial",
+      "lcsc": "C913699",
+      "model": "Supplier-listed detailed CAD",
+      "position_mm": [
+        2.35,
+        7.35,
+        0
+      ],
+      "registration": "Body centred; rigid seating translation from Zmin=-0.36. Supplier model width 0.60 mm versus nominal 0.50 mm body: not exact-MPN qualified.",
+      "model_uuid": "9e515837b5f049198a535cea0d961dfc"
+    },
+    {
+      "id": "R1",
+      "label": "R1 \u00b7 0402WGF5101TCE",
+      "mpn": "0402WGF5101TCE",
+      "value": "5.1k 1%",
+      "lcsc": "C25905",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        6.1,
+        29.4,
+        90
+      ]
+    },
+    {
+      "id": "R2",
+      "label": "R2 \u00b7 0402WGF5101TCE",
+      "mpn": "0402WGF5101TCE",
+      "value": "5.1k 1%",
+      "lcsc": "C25905",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        6.1,
+        31.8,
+        90
+      ]
+    },
+    {
+      "id": "R3",
+      "label": "R3 \u00b7 0402WGF3300TCE",
+      "mpn": "0402WGF3300TCE",
+      "value": "330R 1%",
+      "lcsc": "C25104",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        17.45,
+        17.2,
+        90
+      ]
+    },
+    {
+      "id": "R4",
+      "label": "R4 \u00b7 0402WGF1003TCE",
+      "mpn": "0402WGF1003TCE",
+      "value": "100k 1%",
+      "lcsc": "C25741",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        23.0,
+        13.5,
+        0
+      ]
+    },
+    {
+      "id": "R5",
+      "label": "R5 \u00b7 0402WGF1002TCE",
+      "mpn": "0402WGF1002TCE",
+      "value": "10k 1%",
+      "lcsc": "C25744",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        3.0,
+        18.0,
+        0
+      ]
+    },
+    {
+      "id": "R6",
+      "label": "R6 \u00b7 0402WGF1002TCE",
+      "mpn": "0402WGF1002TCE",
+      "value": "10k 1%",
+      "lcsc": "C25744",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        3.0,
+        20.0,
+        0
+      ]
+    },
+    {
+      "id": "R7",
+      "label": "R7 \u00b7 RC0402FR-07453KL",
+      "mpn": "RC0402FR-07453KL",
+      "value": "453k 1%",
+      "lcsc": "C137978",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        17.85,
+        25.7,
+        0
+      ]
+    },
+    {
+      "id": "R8",
+      "label": "R8 \u00b7 0402WGF1003TCE",
+      "mpn": "0402WGF1003TCE",
+      "value": "100k 1%",
+      "lcsc": "C25741",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        19.05,
+        28.25,
+        0
+      ]
+    },
+    {
+      "id": "R9",
+      "label": "R9 \u00b7 0402WGF220JTCE",
+      "mpn": "0402WGF220JTCE",
+      "value": "22R 1%",
+      "lcsc": "C25092",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        6.25,
+        26.7,
+        90
+      ]
+    },
+    {
+      "id": "R10",
+      "label": "R10 \u00b7 0402WGF220JTCE",
+      "mpn": "0402WGF220JTCE",
+      "value": "22R 1%",
+      "lcsc": "C25092",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        6.6,
+        20.0,
+        0
+      ]
+    },
+    {
+      "id": "SW1",
+      "label": "SW1 \u00b7 TS-1088-AR02016",
+      "mpn": "TS-1088-AR02016",
+      "value": "RESET / TS-1088-AR02016",
+      "lcsc": "C720477",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        3.4,
+        30.7,
+        90
+      ]
+    },
+    {
+      "id": "SW2",
+      "label": "SW2 \u00b7 TS-1088-AR02016",
+      "mpn": "TS-1088-AR02016",
+      "value": "BOOT / TS-1088-AR02016",
+      "lcsc": "C720477",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        21.5,
+        8.5,
+        90
+      ]
+    },
+    {
+      "id": "U1",
+      "label": "U1 \u00b7 ESP32-S3FH4R2",
+      "mpn": "ESP32-S3FH4R2",
+      "value": "ESP32-S3FH4R2",
+      "lcsc": "C3013940",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        7.5,
+        10.0,
+        0
+      ]
+    },
+    {
+      "id": "U2",
+      "label": "U2 \u00b7 TLV62569DBVR",
+      "mpn": "TLV62569DBVR",
+      "value": "TLV62569DBVR candidate",
+      "lcsc": "C141836",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        21.0,
+        26.0,
+        0
+      ]
+    },
+    {
+      "id": "U3",
+      "label": "U3 \u00b7 SN74AHCT1G125DBVR",
+      "mpn": "SN74AHCT1G125DBVR",
+      "value": "SN74AHCT1G125",
+      "lcsc": "C7484",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        20.8,
+        16.3,
+        90
+      ]
+    },
+    {
+      "id": "U4",
+      "label": "U4 \u00b7 USBLC6-2SC6",
+      "mpn": "USBLC6-2SC6",
+      "value": "USBLC6-2SC6",
+      "lcsc": "C7519",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        3.6,
+        25.2,
+        0
+      ]
+    },
+    {
+      "id": "Y1",
+      "label": "Y1 \u00b7 X322540MMB4SI",
+      "mpn": "X322540MMB4SI",
+      "value": "40MHz CL10pF",
+      "lcsc": "C5210647",
+      "model": "KiCad nominal package CAD",
+      "position_mm": [
+        15.0,
+        9.0,
+        90
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "HRO TYPE-C-31-M-12 supplier listing",
+      "url": "https://jlcpcb.com/partdetail/C165948"
+    },
+    {
+      "label": "XINGLIGHT LED supplier listing",
+      "url": "https://jlcpcb.com/partdetail/C2843785"
+    },
+    {
+      "label": "KiCad package model library and licence",
+      "url": "https://gitlab.com/kicad/libraries/kicad-packages3D"
+    }
+  ]
+}

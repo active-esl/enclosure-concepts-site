@@ -1,0 +1,44 @@
+{
+  "build_id": "kc-populated-r1-73a7f716e14b",
+  "status": "Diagnostic review only; NOT fit or manufacturing approval",
+  "fitted_references": 35,
+  "pad_net_pairs": 171,
+  "test_pads": 13,
+  "native_pin_nets_equal": true,
+  "led_centre_mm": [
+    12.7,
+    17.15
+  ],
+  "canonical_pcb_unchanged": true,
+  "courtyard_aabb_overlaps": 0,
+  "native_drc": {
+    "violations": {
+      "hole_clearance": 4,
+      "lib_footprint_mismatch": 35
+    },
+    "unconnected": 103
+  },
+  "fit": {
+    "body": "NONEMPTY substrate/body intersection in provisional pose",
+    "body_intersection_volume_mm3": 1.409215007206139,
+    "base": "Non-manifold coplanar contact; not a clearance pass",
+    "limits": "Sampled outline arcs; substrate only. No component/cable/retention clearance approval."
+  },
+  "assets": {
+    "PROVENANCE.md": "74c28be4879c19a0d260ac13a2db10299e2519b23d67ebd073367372c38c9df3",
+    "SERVICE-INTERFACE.md": "645ed46e4b02bd00a333940529171a66f36642bde4ef42bf78d2a22d7abf5f41",
+    "assembled.png": "bcdb53aadb8bfb36d6f3314cf2c9e92888e3ea93fb261529ca0409e1c6897fcf",
+    "body-intersection.stl": "069f5b3ba3a2c990ca27ae82df5c1c669ae0e72d48f4db22c154d136980104ef",
+    "exploded.png": "5ec48df0cf1b6b3af1caab8b6be7583cb393c41186c493d37b5f32a817d95289",
+    "index.html": "ef2f6e7536fdd25179e55cf66e8ad1abc038f1517cfadcb3ab15ada4661f6d4b",
+    "kettle-base.stl": "b74ff8f24f97fadd1ed3eefbd21eaa5fedad8f12cfc478074c28083fa0acc7da",
+    "kettle-body.stl": "964bea916732f76349b3e1174b9ce103b52942ac4fc0fb213546b72a76ea9114",
+    "manifest.json": "6320f742ca904a78b7688894c89cdd915879bcd3505fe93530553b6a7ce0463e",
+    "pcb-assembly.glb": "2ebcd5f463cf56c52d09fca0bf3447b81d88fee5b75e764b4680708d6974efc0",
+    "review.css": "ab297694c4b58ebdb8f5614661d068efaced1709c2aa26ee35b9af14c7d6bf6b",
+    "review.js": "8737add910a746e6e4782c60bed072b3a31f73243ee83770baae466003a77eed",
+    "still.png": "7ecb43228fde63ee5d9737e6d73b40a920445e4c5bb5e7859f919c5daf6860b2",
+    "top.png": "d6f36b0b52574ca64fe9a477c9a9dcd5e0d643912bfc38be012e9521b11e5b81",
+    "underside.png": "b66b1d61e916c98996cc4dda038df0335ac6e0bf6f954065ae72a103b5755a05"
+  }
+}
